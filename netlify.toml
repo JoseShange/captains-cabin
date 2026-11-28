@@ -86,14 +86,19 @@
   status = 301
   force = true
 
-# Function pre-order pages (Langebaan military function, Nov 2026). The pages live in /navy;
-# /military is the address guests and staff are given. Status 200 = same page, address unchanged.
+# The /military function pre-order pages were taken down on 29 Nov 2026 (kept in the
+# archive/function-preorders branch). Old links go to the home page.
 [[redirects]]
   from = "/military"
-  to = "/navy/"
-  status = 200
+  to = "/"
+  status = 302
 
 [[redirects]]
   from = "/military/*"
-  to = "/navy/:splat"
-  status = 200
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/navy/*"
+  to = "/"
+  status = 302
