@@ -31,7 +31,8 @@
 --ink:#0b0d10;--ink-2:#12161b;--ink-3:#191f26;
 --line:rgba(245,241,234,.12);--cream:#f5f1ea;--muted:#a5adb8;
 --orange:#e3121b;--orange-soft:#ff5c5c;
---bar:58px;--chips:52px;
+--sat:env(safe-area-inset-top,0px); /* iPhone status bar / Dynamic Island */
+--bar:calc(62px + var(--sat));--chips:52px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--chips) + 14px)}
@@ -41,7 +42,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 /* top bar */
 .bar{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:12px;
-padding:0 18px;background:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+padding:var(--sat) 18px 0;background:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .brand img{width:40px;height:40px;flex:none}
 .brand b{font-family:'Anton',sans-serif;font-weight:400;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;display:block;line-height:1.1}
@@ -308,7 +309,10 @@ background:var(--orange);color:#fff;display:grid;place-items:center;opacity:0;po
 .iconrow a:active{transform:translateY(1px)}
 .bar-soc a.mycard.rcbtn{background:#5fb3cf;border-color:#5fb3cf;color:var(--ink)}
 .bar-soc a.mycard.rcbtn svg{stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:420px){.bar .brand span{display:none}.bar-soc{gap:5px}.bar-soc a.mycard{padding:0 8px;letter-spacing:.08em}}
+@media (max-width:420px){.bar .brand span{display:none}.bar-soc a.mycard{padding:0 8px;letter-spacing:.08em}}
+/* Phones: finger-sized buttons with clear gaps */
+@media (max-width:460px){.bar{padding-left:12px;padding-right:12px;gap:8px}.bar-soc{gap:8px}.bar-soc a{width:44px;height:44px}.bar-soc a.mycard+a.mycard{margin-left:2px}}
+@media (max-width:374px){.bar-soc a.mycard{letter-spacing:.04em}}
 @media (max-width:359px){.bar-soc a[aria-label="Facebook"]{display:none}}
 </style>
 </head>
