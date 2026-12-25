@@ -133,7 +133,7 @@ export function createCabin(host, on){
     win(k,322,14,322,190,red); wall(k,322,190,322,320,2.6,red); win(k,322,320,322,458,red);
     slab(g,a,84,50,234,24,1.08,dk); slab(g,a,60,50,24,142,1.08,dk);
     slab(g,a,80,46,242,32,.07,M(0xb5763f),1.08); slab(g,a,56,46,32,150,.07,M(0xb5763f),1.08);
-    for(let r=0;r<3;r++){ slab(g,a,60,14,256,8,.05,M(0x6b4428),.95+r*.45); }
+    for(let r=0;r<3;r++){ slab(wallG.bar,a,60,14,256,8,.05,M(0x6b4428),.95+r*.45); }
     const cols=[0x5a8f3a,0xc98a2c,0xe9dcc6,0x9c2a26,0x2d5a78], bg=new T.CylinderGeometry(.035,.05,.3,7);
     cols.forEach((c,ci)=>{ const im=new T.InstancedMesh(bg,M(c,{roughness:.3}),33), m=new T.Matrix4(); let n=0; for(let r=0;r<3;r++) for(let i=0;i<11;i++){ const [X,Z]=at(a,66+(i*5+ci)*4.4,18); m.makeTranslation(X,1.15+r*.45,Z); im.setMatrixAt(n++,m);} wallG.bar.add(im); });
     const [wx,wz]=at(a,314,256), wh=new T.Group(), wm=M(0xb5763f); wh.add(new T.Mesh(new T.TorusGeometry(.62,.07,8,28),wm)); wh.add(new T.Mesh(new T.TorusGeometry(.18,.08,8,16),wm)); for(let i=0;i<4;i++){ const s=new T.Mesh(new T.BoxGeometry(1.75,.07,.07),wm); s.rotation.z=i*Math.PI/4; wh.add(s);} wh.rotation.y=Math.PI/2; wh.position.set(wx,1.55,wz); wallG.bar.add(wh);
@@ -172,7 +172,7 @@ export function createCabin(host, on){
     wall(k,10,50,70,50,2.5,cr); wall(k,290,50,350,50,2.5,cr); const s=wall(k,70,50,290,50,2.2,glass,.05); s.castShadow=false;
     wall(k,10,50,10,290,2.5,cr); wall(k,350,50,350,290,2.5,cr); wall(k,10,290,350,290,2.5,cr);
     for(const h of [.5,1]) for(const l of [[70,6,290,6],[70,6,70,50],[290,6,290,50]]){ const r=wall(k,...l,.05,rail,.05); r.position.y+=h; }
-    slab(wallG.conf,a,344,112,4,86,.95,M(0x1a2230,{emissive:0x2a6a8c,emissiveIntensity:.7}),1.1);
+    slab(wallG.conf,a,344,112,4,86,.95,M(0x1a2230,{emissive:0x2a6a8c,emissiveIntensity:.7}),1.1-UP);   // the wall group already sits at upper-floor height
   }
   // Kitchen and office block under the conference room
   { const [X,Z,W,D]=rect(AREAS.conf,10,50,340,240); box(annex,W+.1,2.86,D-.7,X,-.02,Z+.35,M(0xdccbb0)); for(const dz of [-1.4,1.2]) box(annex,.06,1,1.3,X+W/2+.07,1.1,Z+dz,M(0x5a7f90,{roughness:.3})); }
